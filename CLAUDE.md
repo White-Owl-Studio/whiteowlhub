@@ -4,12 +4,21 @@
 The official White Owl Studio website at **whiteowlhub.com**. An Astro v5 static site with a tarot-inspired dark aesthetic. Built in stages following the plan at `~/.claude/plans/crystalline-humming-blanket.md`.
 
 ## Working directory
-`F:\Work\Claude\ClaudeCodeTest\whiteowlhub\`
+`~/Desktop/Work/Claude/ClaudeCodeTest/whiteowlhub/` (Mac; was `F:\Work\Claude\ClaudeCodeTest\whiteowlhub\` on the PC)
+
+## Where everything lives
+- **GitHub repo (source of truth):** `White-Owl-Studio/whiteowlhub`, branch `main`. Cloudflare Pages deploys `main` to whiteowlhub.com.
+- **Mac checkout:** `~/Desktop/Work/Claude/ClaudeCodeTest/whiteowlhub/`
+- **Status docs (in this repo):** `SESSION_LOG.md`, `LAUNCH_QA.md`, `COPY_AUDIT.md`, `POST_LAUNCH_ROADMAP.md`, `ART_NEEDED.md`
+- **Old Claude memory notes (from the PC):** `~/Desktop/Work/Claude/github-snapshots-2026-11-18/WOS-General/memory/` (`project_wos_website.md`, `feedback_whiteowlhub_style.md`)
+- **Original plan files** (`crystalline-humming-blanket.md`, `refactored-kindling-stonebraker.md`) are lost; `POST_LAUNCH_ROADMAP.md` replaces them.
+- **Signups:** Cloudflare D1 database `whiteowlhub-signups` (written by `functions/api/subscribe.js`); Resend emails each signup to the studio.
+- Google Drive has no hub folder (`white-owl-studio/Website` there is empty).
 
 ## How to continue
 1. Read `SESSION_LOG.md` — what was done and when
 2. Read the plan: `~/.claude/plans/crystalline-humming-blanket.md`
-3. Read memory: `~/.claude/projects/C--Users-Micha-OneDrive-Desktop-Work-Claude-ClaudeCodeTest/memory/project_wos_website.md`
+3. Read memory: `~/.claude/projects/-Users-whiteowl-Desktop-Work-Claude-ClaudeCodeTest/memory/project_wos_website.md`
 4. Run `npm run dev` to start local dev server (port 4321)
 5. Run pre-stage creative review with user before writing any code
 
