@@ -1,15 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import sharp from 'sharp';
 import { categories, rotationPool } from '../../data/portfolio';
+import { measureRatio } from '../../lib/measure-ratio';
 
 // The collage lays pieces out at their true proportions, so nothing is cropped.
-const collage = await Promise.all(rotationPool.map(async item => {
-  if (item.ratio) return { ...item, ratio: item.ratio };
-  if (item.type === 'video') return { ...item, ratio: 16 / 9 };
-  const { width, height } = await sharp(`public${item.src}`).metadata();
-  return { ...item, ratio: width / height };
-}));
+const collage = await Promise.all(rotationPool.map(async item => ({ ...item, ratio: await measureRatio(item) })));
 ---
 
 <Base title="Our Work" description="Animation, illustration, character design, puppets and more — the portfolio of White Owl Studio founders Michael B. Jacob and Oshrit Gedalya.">

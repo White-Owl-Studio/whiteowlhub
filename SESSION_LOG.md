@@ -933,3 +933,4 @@ Presented the **GLOBAL** section (G-01..G-05) with per-item recommendations. Not
 - Illustration: the 2023 and chalk-crowd Shablulim posters are not Michael's and were removed; the InDnegev programme poster is his. "The Horrors of Being a Roadside Attraction" is second on Michael's page, from a 600px copy (swap in the original when found).
 - `pil-desert-sunrise.mp4` replaces the dawn clip and ends before the source render drops the fairy for a few frames (12.6s and 17.6s in the original).
 - Scene Illustration uses `tile: 'large'`: a tall sideways rail with nothing cropped. Ten more Gliding Deer scenes added.
+- Michael's page is now a two-column collage (`layout: 'pairs'`): pieces pair up in order at their true proportions, so every row splits differently; `wide: true` gives a piece its own row. The night-woods boy moved down and lost its scribbled lower part.
