@@ -16,7 +16,11 @@ export type RotationItem = PortfolioItem & { categorySlug: string };
 export interface ClientProject {
   slug: string;
   name: string;
-  tile?: 'square' | 'portrait'; // thumbnail shape; undefined = 4:3
+  client?: string;
+  studio?: string; // the studio we worked through, when the client wasn't direct
+  work?: string;   // what we did, e.g. 'Game animation'
+  logo?: string;   // white client logo, shown faintly behind the title
+  tile?: 'square' | 'portrait' | 'large'; // thumbnail shape; undefined = 4:3, 'large' = tall sideways rail, nothing cropped
   items: PortfolioItem[];
 }
 
@@ -315,7 +319,10 @@ const allCategories: Category[] = [
     projects: [
       {
         slug: 'gliding-deer',
-        name: 'Gliding Deer — Game Animation',
+        name: 'Bricks',
+        client: 'Gliding Deer',
+        work: 'Game animation',
+        logo: '/portfolio/clients/logos/gliding-deer.webp',
         items: [
           { src: '/portfolio/clients/gliding-deer-fairy-fall.mp4', alt: 'Gliding Deer — fairy fall cutscene, game animation', type: 'video' },
           { src: '/portfolio/clients/gliding-deer-fairy-sprites.webp', alt: 'Gliding Deer — fairy sprites, five views', type: 'image' },
@@ -326,8 +333,46 @@ const allCategories: Category[] = [
         ],
       },
       {
+        slug: 'mobile-game-scenes',
+        name: 'Scene Illustration',
+        client: 'Gliding Deer',
+        work: 'Mobile game',
+        logo: '/portfolio/clients/logos/gliding-deer.webp',
+        tile: 'large',
+        items: [
+          { src: '/portfolio/clients/env-mardi-gras.webp', alt: 'Mardi Gras scene — mobile game', type: 'image' },
+          { src: '/portfolio/clients/env-snow-mice.webp', alt: 'The village of the snow mice — mobile game', type: 'image' },
+          { src: '/portfolio/clients/env-thanksgiving.webp', alt: 'Thanksgiving scene — mobile game', type: 'image' },
+          { src: '/portfolio/clients/scene-plague-doctor.webp', alt: 'The hooded crow by the windmill — mobile game scene', type: 'image' },
+          { src: '/portfolio/clients/scene-lantern-tent.webp', alt: 'Lantern light at the tent — mobile game scene', type: 'image' },
+          { src: '/portfolio/clients/scene-forest-house.webp', alt: 'The house in the forest — mobile game scene', type: 'image' },
+          { src: '/portfolio/clients/scene-airport.webp', alt: 'At the airport — mobile game scene', type: 'image' },
+          { src: '/portfolio/clients/scene-star-fairy.webp', alt: 'Meeting the star fairy — mobile game scene', type: 'image' },
+          { src: '/portfolio/clients/scene-red-door.webp', alt: 'The red door — mobile game scene', type: 'image' },
+          { src: '/portfolio/clients/scene-night-talk.webp', alt: 'A talk by lantern light — mobile game scene', type: 'image' },
+          { src: '/portfolio/clients/scene-first-class.webp', alt: 'First class — mobile game scene', type: 'image' },
+          { src: '/portfolio/clients/scene-supper.webp', alt: 'Supper at home — mobile game scene', type: 'image' },
+          { src: '/portfolio/clients/scene-village.webp', alt: 'The village — mobile game scene', type: 'image' },
+        ],
+      },
+      {
+        slug: 'mobile-game-colour-scripts',
+        name: 'Art Direction & Colour Scripts',
+        client: 'Gliding Deer',
+        work: 'Mobile game',
+        logo: '/portfolio/clients/logos/gliding-deer.webp',
+        items: [
+          { src: '/portfolio/clients/colour-script-camping.webp', alt: 'Colour script, four stories — mobile game', type: 'image', fit: 'contain' },
+          { src: '/portfolio/oshrit/story-thumbnails.webp', alt: 'Story colour thumbnails — mobile game', type: 'image', fit: 'contain' },
+        ],
+      },
+      {
         slug: 'mizrahi-tefahot',
-        name: 'Mizrahi Tefahot — Another Point of Light',
+        name: 'Another Point of Light',
+        client: 'Mizrahi Tefahot',
+        studio: 'Studio Liran Kapel',
+        work: 'Character, background and prop design',
+        logo: '/portfolio/clients/logos/mizrahi-tefahot.svg',
         items: [
           { src: '/portfolio/clients/mizrahi-tefahot-sunrise.webp', alt: 'Mizrahi Tefahot — sunrise, background and prop art', type: 'image' },
           { src: '/portfolio/clients/mizrahi-tefahot-light.webp', alt: 'Mizrahi Tefahot — light in the hands, background and prop art', type: 'image' },
@@ -341,8 +386,23 @@ const allCategories: Category[] = [
         ],
       },
       {
+        slug: 'look-around-me',
+        name: 'Look Around Me',
+        client: 'Baby Channel',
+        studio: 'Pil Studio',
+        work: 'Compositing and effects',
+        items: [
+          { src: '/portfolio/post-production/pil-seasons.mp4', alt: 'Pil Studio — rain, snow and thaw, compositing and effects by Michael B. Jacob', type: 'video' },
+          { src: '/portfolio/post-production/pil-desert-dawn.mp4', alt: 'Pil Studio — dawn over the desert, compositing and effects by Michael B. Jacob', type: 'video' },
+          { src: '/portfolio/post-production/pil-autumn.mp4', alt: 'Pil Studio — summer turns to autumn, compositing and effects by Michael B. Jacob', type: 'video' },
+          { src: '/portfolio/post-production/pil-starry-night.mp4', alt: 'Pil Studio — night falls and the stars come out, compositing and effects by Michael B. Jacob', type: 'video' },
+        ],
+      },
+      {
         slug: 'mamuta',
-        name: 'Mamuta — Music Video',
+        name: 'Album Art & Music Video',
+        client: 'Mamuta',
+        work: 'Illustration and animation',
         items: [
           { src: '/portfolio/illustration/mamuta-giant.webp', alt: 'Mamuta — the giant, music video art', type: 'image' },
           { src: '/portfolio/illustration/purple-hand.webp', alt: 'Mamuta — the reaching hand, music video art', type: 'image' },
@@ -352,7 +412,10 @@ const allCategories: Category[] = [
       },
       {
         slug: 'mobile-game-characters',
-        name: 'Mobile Game — Character Design',
+        name: 'Character Design',
+        client: 'SuperPlay',
+        work: 'Mobile game',
+        logo: '/portfolio/clients/logos/superplay.webp',
         items: [
           { src: '/portfolio/clients/pet-lion.webp', alt: 'Lion, two ages — mobile game', type: 'image' },
           { src: '/portfolio/clients/pet-dragon.webp', alt: 'Dragon, two ages — mobile game', type: 'image' },
@@ -365,7 +428,10 @@ const allCategories: Category[] = [
       },
       {
         slug: 'mobile-game-props',
-        name: 'Mobile Game — Props & Items',
+        name: 'Props & Items',
+        client: 'SuperPlay',
+        work: 'Mobile game',
+        logo: '/portfolio/clients/logos/superplay.webp',
         tile: 'square',
         items: [
           { src: '/portfolio/clients/item-castle.webp', alt: 'Castle — mobile game', type: 'image' },
@@ -385,7 +451,8 @@ const allCategories: Category[] = [
       },
       {
         slug: 'mobile-game-environments',
-        name: 'Mobile Game — Environment Design',
+        name: 'Environment Design',
+        work: 'Mobile game',
         tile: 'portrait',
         items: [
           { src: '/portfolio/clients/env-snow-town.webp', alt: 'Snow town — mobile game', type: 'image' },
@@ -399,23 +466,6 @@ const allCategories: Category[] = [
           { src: '/portfolio/clients/env-woods.webp', alt: 'Woods — mobile game', type: 'image' },
           { src: '/portfolio/clients/env-clearing.webp', alt: 'Forest clearing — mobile game', type: 'image' },
           { src: '/portfolio/clients/env-arizona.webp', alt: 'Arizona desert — mobile game', type: 'image' },
-        ],
-      },
-      {
-        slug: 'mobile-game-scenes',
-        name: 'Mobile Game — Scene Illustration',
-        items: [
-          { src: '/portfolio/clients/env-mardi-gras.webp', alt: 'Mardi Gras scene — mobile game', type: 'image' },
-          { src: '/portfolio/clients/env-snow-mice.webp', alt: 'The village of the snow mice — mobile game', type: 'image' },
-          { src: '/portfolio/clients/env-thanksgiving.webp', alt: 'Thanksgiving scene — mobile game', type: 'image' },
-        ],
-      },
-      {
-        slug: 'mobile-game-colour-scripts',
-        name: 'Mobile Game — Art Direction & Colour Scripts',
-        items: [
-          { src: '/portfolio/clients/colour-script-camping.webp', alt: 'Colour script, four stories — mobile game', type: 'image', fit: 'contain' },
-          { src: '/portfolio/oshrit/story-thumbnails.webp', alt: 'Story colour thumbnails — mobile game', type: 'image', fit: 'contain' },
         ],
       },
     ],
