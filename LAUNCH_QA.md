@@ -42,7 +42,8 @@ Everything below is what must be true before flipping it.
 - ✅ (decided) Apply during pass: "Breathe" fix (CS-02); canonical email `hello@whiteowlhub.com` (G-03 + coming-soon + schema); keep Superplay (A-10); remove Torn Apart entry (F-14).
 
 ## Phase 4 — Art & portfolio pass
-- ⚑ `og-default.jpg` (referenced in `Base.astro`) **is missing** — every social share currently has a broken OG image. Create a 1200×630 default. Also add `apple-touch-icon.png` (180×180).
+- ✅ `og-default.jpg` (1200×630, circus illustration + logo) added 2026-12-22.
+- ⚑ Still to add: `apple-touch-icon.png` (180×180).
 - 🔲 Portfolio categories `michael` and `post-production` have **0** items; `animation` has 1 clip + R2 TODOs; `art-direction` only 2. Fill or hide empty categories (an empty category page reads worse than a hidden one).
 - 🔲 `films.astro` has placeholder `<div>`s for biography photos and some posters — supply real images or gate.
 - 🔲 Featured-art review across film cards + the portfolio editorial grid.

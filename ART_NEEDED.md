@@ -232,7 +232,7 @@ For each client project, add a `ClientProject` entry in `src/data/portfolio.ts`:
 
 | Asset | Path | Status | Notes |
 |-------|------|--------|-------|
-| OG / social share image | `public/ui/og-default.jpg` | ⬜ | 1200×630, dark bg + logo + tagline. Used in all social link previews. |
+| OG / social share image | `public/ui/og-default.jpg` | ✅ | 1200×630, dark bg + logo + tagline. Used in all social link previews. |
 
 ---
 
