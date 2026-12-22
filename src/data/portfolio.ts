@@ -57,7 +57,7 @@ const animationItems: PortfolioItem[] = [
   { src: '/portfolio/animation/five-stages-of-grief.mp4', alt: 'Five Stages of Grief — puppet animation', type: 'video', rotation: 'best' },
   { src: '/portfolio/animation/dawn-spider.mp4', alt: 'Dawn — charcoal animation over the city', type: 'video', rotation: 'best' },
   { src: '/portfolio/animation/lets-solve-it-dance.mp4', alt: "Let's Solve It Once and For All — paper animation", type: 'video', rotation: 'best' },
-  { src: '/portfolio/animation/truck-bus-stop.mp4', alt: 'The One That Drives the Truck — Noam at the bus stop, stop motion', type: 'video', rotation: 'best', ratio: 1.81 },
+  { src: '/portfolio/animation/truck-bus-stop.mp4', alt: 'The One That Drives the Truck — Noam at the bus stop, stop motion', type: 'video', rotation: 'best', ratio: 2.18 },
   { src: '/portfolio/animation/stoned.mp4', alt: 'Stoned — charcoal loop by Michael B. Jacob', type: 'video', rotation: 'best', ratio: 1.00 },
   { src: '/portfolio/animation/teddy-love.mp4', alt: 'Teddy Love — animated loop by Michael B. Jacob', type: 'video', rotation: 'best', ratio: 1.00 },
   { src: '/portfolio/animation/torn-apart-train.mp4', alt: 'Torn Apart — train cutscene', type: 'video', rotation: 'more' },
