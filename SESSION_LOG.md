@@ -926,3 +926,8 @@ Presented the **GLOBAL** section (G-01..G-05) with per-item recommendations. Not
 - Post-Production is live with composites from the studio's own films.
 - The cow eyes clip is the clean `TOWDTT_Shot_01.mp4` export. The bus stop is cut from the November videoboard edit, cropped to lose the shot label.
 - Pil Studio clips (Post-Production, Animation) show weather, light and season changes only: the character animation is not Michael's. `@tinshemet_` on the puppet-building photos is Michael.
+
+**Client credits (Projects for Clients)**
+- Every project can carry `client`, `studio`, `work` and `logo` (`src/data/portfolio.ts`). White one-colour logos live in `public/portfolio/clients/logos/` and sit faintly behind the title.
+- New project: Look Around Me (Pil Studio, Baby Channel). Bricks, Scene Illustration and Colour Scripts are Gliding Deer; Character Design and Props & Items are SuperPlay. The Environment Design client is not confirmed yet.
+- Scene Illustration uses `tile: 'large'`: a tall sideways rail with nothing cropped. Ten more Gliding Deer scenes added.
