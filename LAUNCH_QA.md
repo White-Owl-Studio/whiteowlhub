@@ -62,6 +62,7 @@ Everything below is what must be true before flipping it.
 
 ## Phase 8 — Launch
 - 🔲 Set `GATE_ON` to `false` in `src/data/gate.ts`, deploy, smoke-test production, monitor.
+- 🔲 Redirect `/coming-soon` to `/` in `public/_redirects` at launch, since people have shared that address. Until then its "Our Work" link (added 2026-12-22) is the way in to the open portfolio.
 
 ---
 
