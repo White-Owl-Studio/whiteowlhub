@@ -452,7 +452,9 @@ const allCategories: Category[] = [
       {
         slug: 'mobile-game-environments',
         name: 'Environment Design',
+        client: 'SuperPlay',
         work: 'Mobile game',
+        logo: '/portfolio/clients/logos/superplay.webp',
         tile: 'portrait',
         items: [
           { src: '/portfolio/clients/env-snow-town.webp', alt: 'Snow town — mobile game', type: 'image' },
