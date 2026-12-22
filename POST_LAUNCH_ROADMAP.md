@@ -65,7 +65,7 @@ the built UI stays in the repo so we keep building it. This section is the build
 ## 2. Other deferred / remaining work
 
 ### Art & media (see `LAUNCH_QA.md` Phase 4)
-- **`og-default.jpg` missing** (referenced in `Base.astro`) — social shares currently break. Create 1200×630.
+- ✅ `og-default.jpg` added 2026-12-22.
 - **`apple-touch-icon.png` missing** (180×180) — referenced in `Base.astro`.
 - Portfolio categories with **0 items:** `michael`, `post-production`. Thin: `animation` (1 clip + R2 TODOs),
   `art-direction` (2). Fill or keep hidden.
