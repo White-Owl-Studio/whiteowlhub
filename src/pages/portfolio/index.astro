@@ -1,6 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
+import sharp from 'sharp';
 import { categories, rotationPool } from '../../data/portfolio';
+
+// The collage lays pieces out at their true proportions, so nothing is cropped.
+const collage = await Promise.all(rotationPool.map(async item => {
+  if (item.ratio) return { ...item, ratio: item.ratio };
+  if (item.type === 'video') return { ...item, ratio: 16 / 9 };
+  const { width, height } = await sharp(`public${item.src}`).metadata();
+  return { ...item, ratio: width / height };
+}));
 ---
 
 <Base title="Our Work" description="Animation, illustration, character design, puppets and more — the portfolio of White Owl Studio founders Michael B. Jacob and Oshrit Gedalya.">
@@ -17,13 +26,15 @@ import { categories, rotationPool } from '../../data/portfolio';
   <!-- ══════════════════════════════════ EDITORIAL GRID ══ -->
   <section class="editorial-section">
     <div class="editorial-grid" id="editorial-grid">
-      {rotationPool.map(item => (
+      {collage.map(item => (
         <div
           class="grid-item"
           data-src={item.src}
           data-alt={item.alt}
           data-type={item.type}
           data-category-slug={item.categorySlug}
+          data-ratio={item.ratio.toFixed(3)}
+          data-tier={item.rotation}
           role="button"
           tabindex="0"
           aria-label={`View ${item.alt}`}
@@ -67,14 +78,16 @@ import { categories, rotationPool } from '../../data/portfolio';
 <script>
   import '../../scripts/play-in-view';
 
-  // ── Span rhythm ───────────────────────────────────────
-  const SPAN_CYCLE = ['normal', 'normal', 'wide', 'normal', 'tall', 'normal', 'normal', 'wide', 'normal', 'normal', 'normal', 'tall'];
-  function spanAt(i: number): string {
-    if (i === 0) return 'featured';
-    return SPAN_CYCLE[(i - 1) % SPAN_CYCLE.length];
-  }
+  const LEAD = 20;          // pieces that open the page, before the order turns random
+  const LEAD_CATALOGUE = 2; // back catalogue pieces among them (10%)
+  const GAP = 6;
+  const RHYTHM = [1.3, 0.9, 1.1, 0.8, 1.2, 0.95]; // row heights, relative to the base height
 
-  function fisherYates(arr: HTMLElement[]): HTMLElement[] {
+  type Unit = { els: HTMLElement[]; flex: number; fixed: number };
+
+  const ratioOf = (el: HTMLElement) => Number(el.dataset.ratio) || 1;
+
+  function shuffle(arr: HTMLElement[]): HTMLElement[] {
     for (let i = arr.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [arr[i], arr[j]] = [arr[j], arr[i]];
@@ -82,58 +95,119 @@ import { categories, rotationPool } from '../../data/portfolio';
     return arr;
   }
 
-  const ANIM = new Set(['video', 'gif']);
-  const VISIBLE_SLOTS = 8; // approx items above the fold
+  // Shuffle, then keep pieces from the same category apart where possible.
+  function mix(els: HTMLElement[]): HTMLElement[] {
+    const left = shuffle([...els]);
+    const out: HTMLElement[] = [];
+    while (left.length) {
+      const last = out[out.length - 1]?.dataset.categorySlug;
+      const i = left.findIndex(el => el.dataset.categorySlug !== last);
+      out.push(...left.splice(Math.max(i, 0), 1));
+    }
+    return out;
+  }
+
+  // Best work first with a touch of back catalogue, then everything else at random.
+  function arrange(els: HTMLElement[]): HTMLElement[] {
+    const best = mix(els.filter(el => el.dataset.tier === 'best'));
+    const more = mix(els.filter(el => el.dataset.tier !== 'best'));
+    const lead = best.splice(0, LEAD - LEAD_CATALOGUE);
+    more.splice(0, LEAD_CATALOGUE).forEach((el, i) => lead.splice(7 + i * 8, 0, el));
+    return [...lead, ...mix([...best, ...more])];
+  }
+
+  // A unit is one piece, or two landscape pieces stacked. Its width is flex * rowHeight + fixed.
+  function unit(...els: HTMLElement[]): Unit {
+    const flex = 1 / els.reduce((sum, el) => sum + 1 / ratioOf(el), 0);
+    return { els, flex, fixed: -GAP * (els.length - 1) * flex };
+  }
+
+  const rowHeight = (row: Unit[], width: number) =>
+    (width - GAP * (row.length - 1) - row.reduce((sum, u) => sum + u.fixed, 0)) /
+    row.reduce((sum, u) => sum + u.flex, 0);
+
+  // Fill each row to the full width, so the collage has no holes at any screen size.
+  function buildRows(order: HTMLElement[], width: number): Unit[][] {
+    const base = width < 600 ? 200 : width < 900 ? 230 : Math.min(300, width / 4.2);
+    const queue = [...order];
+    const rows: Unit[][] = [];
+
+    while (queue.length) {
+      const target = base * RHYTHM[rows.length % RHYTHM.length];
+      const row: Unit[] = [];
+
+      // Every other row opens with two landscape pieces stacked beside a taller one.
+      if (width >= 900 && rows.length % 2 === 0) {
+        const pair = queue.slice(0, 5).filter(el => ratioOf(el) > 1.4 && ratioOf(el) < 2.1).slice(0, 2);
+        if (pair.length === 2) {
+          pair.forEach(el => queue.splice(queue.indexOf(el), 1));
+          row.push(unit(...pair));
+        }
+      }
+
+      const stacked = row.length > 0;
+      const goal = stacked ? target * 1.6 : target;
+      while (queue.length && (!row.length || rowHeight(row, width) > goal)) {
+        const next = [...row, unit(queue[0])];
+        // Stop before the piece that would leave the row further from its goal.
+        if (row.length > 1 && goal - rowHeight(next, width) > rowHeight(row, width) - goal) break;
+        row.push(unit(queue.shift()!));
+      }
+      if (stacked && rows.length % 4 === 2) row.push(row.shift()!);
+      rows.push(row);
+    }
+
+    // A last row with too few pieces would tower over the rest: share them with the row above.
+    const last = rows[rows.length - 1];
+    if (rows.length > 1 && rowHeight(last, width) > base * 1.7) {
+      rows.pop();
+      rows[rows.length - 1].push(...last);
+    }
+    return rows;
+  }
 
   const grid = document.getElementById('editorial-grid');
   if (grid) {
-    const items = [...grid.children] as HTMLElement[];
-
-    // ── Color variety: round-robin interleave by category ──
-    // Groups items by categorySlug, shuffles each group, then
-    // pulls one from each category in turn so adjacent tiles
-    // come from different categories (different color palettes).
-    const groups = new Map<string, HTMLElement[]>();
-    for (const el of items) {
-      const c = el.dataset.categorySlug ?? '';
-      if (!groups.has(c)) groups.set(c, []);
-      groups.get(c)!.push(el);
-    }
-    groups.forEach(g => fisherYates(g));
-
-    const queues = [...groups.values()];
-    const ordered: HTMLElement[] = [];
-    while (queues.some(q => q.length)) {
-      for (const q of queues) {
-        if (q.length) ordered.push(q.shift()!);
-      }
-    }
-
-    // ── Animated guarantee: ensure ≥1 animated item in first visible rows ──
-    const hasAnim = ordered.slice(0, VISIBLE_SLOTS).some(el => ANIM.has(el.dataset.type ?? ''));
-    if (!hasAnim) {
-      const idx = ordered.findIndex((el, i) => i >= VISIBLE_SLOTS && ANIM.has(el.dataset.type ?? ''));
-      if (idx !== -1) {
-        const [el] = ordered.splice(idx, 1);
-        ordered.splice(3, 0, el); // slot 3: after featured hero + two normal tiles
-      }
-    }
-
-    // ── Render: assign spans and priority loading ──
-    ordered.forEach((el, i) => {
-      el.className = `grid-item grid-item--${spanAt(i)}`;
-      // First visible rows load eagerly; the rest lazy-load
-      const media = el.querySelector<HTMLImageElement | HTMLVideoElement>('img, video');
-      if (media) {
-        if (i < VISIBLE_SLOTS) {
-          media.setAttribute('loading', 'eager');
-          if (i === 0) media.setAttribute('fetchpriority', 'high');
-        }
-      }
-      grid.appendChild(el);
+    const order = arrange([...grid.children] as HTMLElement[]);
+    order.slice(0, 8).forEach((el, i) => {
+      const img = el.querySelector('img');
+      img?.setAttribute('loading', 'eager');
+      if (i === 0) img?.setAttribute('fetchpriority', 'high');
     });
 
+    // Pieces are positioned, never re-parented, so videos keep playing through a resize.
+    order.forEach(el => grid.appendChild(el));
+
+    const layout = () => {
+      const width = grid.clientWidth;
+      let top = 0;
+      for (const row of buildRows(order, width)) {
+        const height = rowHeight(row, width);
+        let left = 0;
+        for (const { els, flex, fixed } of row) {
+          const w = flex * height + fixed;
+          let y = top;
+          for (const el of els) {
+            const h = w / ratioOf(el);
+            Object.assign(el.style, { left: `${left}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
+            y += h + GAP;
+          }
+          left += w + GAP;
+        }
+        top += height + GAP;
+      }
+      grid.style.height = `${top - GAP}px`;
+    };
+
+    layout();
     grid.classList.add('ready');
+
+    let lastWidth = grid.clientWidth;
+    new ResizeObserver(() => {
+      if (grid.clientWidth === lastWidth) return;
+      lastWidth = grid.clientWidth;
+      layout();
+    }).observe(grid);
   }
 
   // Stop category link clicks from bubbling to [data-zoom] media
@@ -183,10 +257,7 @@ import { categories, rotationPool } from '../../data/portfolio';
   }
 
   .editorial-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 220px;
-    gap: 6px;
+    position: relative;
     opacity: 0;
     transition: opacity 0.35s ease;
   }
@@ -196,15 +267,11 @@ import { categories, rotationPool } from '../../data/portfolio';
   }
 
   .grid-item {
-    position: relative;
+    position: absolute;
     overflow: hidden;
     cursor: pointer;
     background: #0d0a14;
   }
-
-  .grid-item--featured { grid-column: span 2; grid-row: span 2; }
-  .grid-item--wide     { grid-column: span 2; }
-  .grid-item--tall     { grid-row: span 2; }
 
   .grid-media {
     width: 100%;
@@ -359,29 +426,12 @@ import { categories, rotationPool } from '../../data/portfolio';
 
   /* ══════════════════════════════════════ RESPONSIVE ══ */
   @media (max-width: 900px) {
-    .editorial-grid {
-      grid-template-columns: repeat(2, 1fr);
-      grid-auto-rows: 180px;
-    }
-
-    .grid-item--featured { grid-column: span 2; grid-row: span 2; }
-    .grid-item--wide     { grid-column: span 2; }
-    .grid-item--tall     { grid-row: span 2; }
-
     .category-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (max-width: 600px) {
-    .editorial-grid {
-      grid-template-columns: 1fr 1fr;
-      grid-auto-rows: 140px;
-    }
-
-    .grid-item--featured { grid-column: span 2; }
-    .grid-item--wide     { grid-column: span 2; }
-
     .category-grid {
       grid-template-columns: 1fr;
     }

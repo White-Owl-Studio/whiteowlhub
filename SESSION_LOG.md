@@ -916,4 +916,12 @@ Presented the **GLOBAL** section (G-01..G-05) with per-item recommendations. Not
 - Removed the large mobile-game asset grids and seven of Oshrit's sketches and concepts.
 - Portfolio videos play only while on screen (`src/scripts/play-in-view.ts`).
 - Fixed the client-project lightbox, which opened nothing before.
-- Still open: Post-Production has no items and stays hidden.
+
+**Round 2, after White Owl's comments on the preview**
+- `/portfolio` collage: rows are laid out from each piece's true proportions, so there are no holes and nothing is cropped. `rotation: 'best'` pieces fill the first 20 places with two `'more'` (back catalogue) pieces among them, then the order is random. Videos that are not 16:9 need a `ratio`.
+- Category grids never end with a hole; `focus` and `fit` control how a thumbnail is cropped.
+- Art Direction is split by project. Sketches and character sheets for the Truck moved there from Puppets & Sets.
+- Clients: new Mamuta project; mobile game work split into characters, props, environments, scenes and colour scripts.
+- Michael's page uses the scroll layout. Film posters are out of Illustration, Pandora is out.
+- Post-Production is live with composites from the studio's own films.
+- The bus stop and cow eyes clips are cut from the July trailer, cropped to lose its WIP mark. Swap in clean exports when they exist.
