@@ -930,4 +930,6 @@ Presented the **GLOBAL** section (G-01..G-05) with per-item recommendations. Not
 **Client credits (Projects for Clients)**
 - Every project can carry `client`, `studio`, `work` and `logo` (`src/data/portfolio.ts`). White one-colour logos live in `public/portfolio/clients/logos/` and sit faintly behind the title.
 - New project: Look Around You (Pil Studio, Baby Channel), opening with the penguin snowstorm. Bricks, Scene Illustration and Colour Scripts are Gliding Deer; Character Design, Props & Items and Environment Design are SuperPlay.
+- Illustration: the 2023 and chalk-crowd Shablulim posters are not Michael's and were removed; the InDnegev programme poster is his. "The Horrors of Being a Roadside Attraction" is second on Michael's page, from a 600px copy (swap in the original when found).
+- `pil-desert-sunrise.mp4` replaces the dawn clip and ends before the source render drops the fairy for a few frames (12.6s and 17.6s in the original).
 - Scene Illustration uses `tile: 'large'`: a tall sideways rail with nothing cropped. Ten more Gliding Deer scenes added.
