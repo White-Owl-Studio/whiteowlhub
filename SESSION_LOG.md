@@ -904,3 +904,25 @@ Presented the **GLOBAL** section (G-01..G-05) with per-item recommendations. Not
 ### Resume point (next session)
 - **The copy audit** — still at **HOME / H-01** in `COPY_AUDIT.md` (unchanged from Session 17). Note CS-02 + G-03 are now DONE on coming-soon.
 - Known launch bug still open: missing `/ui/og-default.jpg` + `/ui/apple-touch-icon.png` (LAUNCH_QA Phase 4).
+
+---
+
+## Session 19 — 2026-12-22
+
+**Goal:** Portfolio refresh, following White Owl's review of a numbered per-category proposal.
+
+- New works across Animation, Illustration, Art Direction, Puppets & Sets, Clients and both personal portfolios. Michael's Portfolio now has items, so it shows.
+- Character Design images have no `rotation`, which keeps them out of the main /portfolio collage. `creature-ink` is mature and must stay on Michael's page only: never give it a `rotation`.
+- Removed the large mobile-game asset grids and seven of Oshrit's sketches and concepts.
+- Portfolio videos play only while on screen (`src/scripts/play-in-view.ts`).
+- Fixed the client-project lightbox, which opened nothing before.
+
+**Round 2, after White Owl's comments on the preview**
+- `/portfolio` collage: rows are laid out from each piece's true proportions, so there are no holes and nothing is cropped. `rotation: 'best'` pieces fill the first 20 places with two `'more'` (back catalogue) pieces among them, then the order is random. Videos that are not 16:9 need a `ratio`.
+- Category grids never end with a hole; `focus` and `fit` control how a thumbnail is cropped.
+- Art Direction is split by project. Sketches and character sheets for the Truck moved there from Puppets & Sets.
+- Clients: new Mamuta project; mobile game work split into characters, props, environments, scenes and colour scripts.
+- Michael's page uses the scroll layout. Film posters are out of Illustration, Pandora is out.
+- Post-Production is live with composites from the studio's own films.
+- The cow eyes clip is the clean `TOWDTT_Shot_01.mp4` export. The bus stop is cut from the November videoboard edit, cropped to lose the shot label.
+- Pil Studio clips (Post-Production, Animation) show weather, light and season changes only: the character animation is not Michael's. `@tinshemet_` on the puppet-building photos is Michael.

@@ -3,7 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import { categories } from '../../data/portfolio';
-import type { Category } from '../../data/portfolio';
+import type { Category, PortfolioItem } from '../../data/portfolio';
 
 export const getStaticPaths: GetStaticPaths = () =>
   categories.map(cat => ({
@@ -16,6 +16,11 @@ const { category } = Astro.props;
 
 const catIndex = categories.findIndex(c => c.slug === category.slug);
 const hasItems = category.items.length > 0;
+// Projects share one lightbox: number their items straight through the page.
+const projects = category.projects ?? [];
+const lightboxItems = category.grid === 'project' ? projects.flatMap(p => p.items) : category.items;
+const projectOffsets = projects.map((_, p) => projects.slice(0, p).reduce((n, prev) => n + prev.items.length, 0));
+const thumbStyle = ({ focus, fit }: PortfolioItem) => ({ objectPosition: focus, objectFit: fit });
 const hasProjects = category.grid === 'project' && (category.projects?.length ?? 0) > 0;
 ---
 
@@ -48,7 +53,7 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
             aria-label={item.alt}
           >
             {item.type === 'video'
-              ? <video src={item.src} autoplay loop muted playsinline class="scroll-media" />
+              ? <video src={item.src} data-play-in-view preload="metadata" loop muted playsinline class="scroll-media" />
               : <img src={item.src} alt={item.alt} loading="lazy" class="scroll-media" />
             }
           </div>
@@ -73,8 +78,8 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
                 aria-label={item.alt}
               >
                 {item.type === 'video'
-                  ? <video src={item.src} autoplay loop muted playsinline class="thumb-media" />
-                  : <img src={item.src} alt={item.alt} loading="lazy" class="thumb-media" />
+                  ? <video src={item.src} data-play-in-view preload="metadata" loop muted playsinline class="thumb-media" style={thumbStyle(item)} />
+                  : <img src={item.src} alt={item.alt} loading="lazy" class="thumb-media" style={thumbStyle(item)} />
                 }
               </div>
             ))}
@@ -96,7 +101,7 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
       {hasProjects
         ? (
           <div class="project-list">
-            {(category.projects ?? []).map(project => (
+            {projects.map((project, p) => (
               <div class="project-card" data-project={project.slug}>
                 <div class="project-header">
                   <h2 class="project-name">{project.name}</h2>
@@ -105,38 +110,38 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
                   </span>
                 </div>
                 {project.items.length > 0 && (
-                  project.items.length > 4 ? (
+                  category.layout !== 'grid' && project.items.length > 4 ? (
                     <div class="project-rail drag-rail" data-drag-rail>
                       {project.items.map((item, i) => (
                         <div
-                          class="rail-thumb"
-                          data-lightbox-index={i}
+                          class:list={['rail-thumb', project.tile && `rail-thumb--${project.tile}`]}
+                          data-lightbox-index={projectOffsets[p] + i}
                           data-lightbox-trigger={project.slug}
                           role="button"
                           tabindex="0"
                           aria-label={item.alt}
                         >
                           {item.type === 'video'
-                            ? <video src={item.src} autoplay loop muted playsinline class="thumb-media" />
-                            : <img src={item.src} alt={item.alt} loading="lazy" class="thumb-media" />
+                            ? <video src={item.src} data-play-in-view preload="metadata" loop muted playsinline class="thumb-media" style={thumbStyle(item)} />
+                            : <img src={item.src} alt={item.alt} loading="lazy" class="thumb-media" style={thumbStyle(item)} />
                           }
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div class="project-thumbs">
+                    <div class={category.layout === 'grid' ? 'uniform-grid' : 'project-thumbs'} style={`--cols: ${project.items.length}`}>
                       {project.items.map((item, i) => (
                         <div
                           class="grid-thumb"
-                          data-lightbox-index={i}
+                          data-lightbox-index={projectOffsets[p] + i}
                           data-lightbox-trigger={project.slug}
                           role="button"
                           tabindex="0"
                           aria-label={item.alt}
                         >
                           {item.type === 'video'
-                            ? <video src={item.src} autoplay loop muted playsinline class="thumb-media" />
-                            : <img src={item.src} alt={item.alt} loading="lazy" class="thumb-media" />
+                            ? <video src={item.src} data-play-in-view preload="metadata" loop muted playsinline class="thumb-media" style={thumbStyle(item)} />
+                            : <img src={item.src} alt={item.alt} loading="lazy" class="thumb-media" style={thumbStyle(item)} />
                           }
                         </div>
                       ))}
@@ -149,7 +154,7 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
         )
         : (
           <div class="empty-state">
-            <p class="empty-text">Client work coming soon.</p>
+            <p class="empty-text">Work coming soon.</p>
             <a href="/portfolio" class="empty-back">← Back to Our Work</a>
           </div>
         )
@@ -157,9 +162,13 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
     </section>
   )}
 
-  <Lightbox items={category.items} />
+  <Lightbox items={lightboxItems} />
 
 </Base>
+
+<script>
+  import '../../scripts/play-in-view';
+</script>
 
 <style>
   /* ══════════════════════════════════════ HEADER ══ */
@@ -245,11 +254,23 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
     z-index: 2;
   }
 
-  /* Uniform grid */
+  /* Uniform grid — three per row. When the count doesn't divide by three,
+     the opening rows go two-up so the grid never ends with a hole. */
   .uniform-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 6px;
+  }
+
+  .uniform-grid > .grid-thumb { grid-column: span 2; }
+
+  @media (min-width: 901px) {
+    .uniform-grid > .grid-thumb:first-child:nth-last-child(3n + 2),
+    .uniform-grid > .grid-thumb:first-child:nth-last-child(3n + 2) + .grid-thumb,
+    .uniform-grid > .grid-thumb:first-child:nth-last-child(3n + 1),
+    .uniform-grid > .grid-thumb:first-child:nth-last-child(3n + 1) ~ .grid-thumb:nth-child(-n + 4) {
+      grid-column: span 3;
+    }
   }
 
   .grid-thumb {
@@ -311,7 +332,7 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
 
   .project-thumbs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(var(--cols, 4), 1fr);
     gap: 4px;
   }
 
@@ -329,6 +350,9 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
     cursor: zoom-in;
     background: #0d0a14;
   }
+
+  .rail-thumb--square   { aspect-ratio: 1; }
+  .rail-thumb--portrait { aspect-ratio: 3 / 4; }
 
   .rail-thumb .thumb-media {
     width: 100%;
@@ -479,12 +503,18 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
 
   /* ══════════════════════════════════════ RESPONSIVE ══ */
   @media (max-width: 900px) {
-    .uniform-grid { grid-template-columns: repeat(2, 1fr); }
+    .uniform-grid,
     .project-thumbs { grid-template-columns: repeat(2, 1fr); }
+
+    .uniform-grid > .grid-thumb { grid-column: auto; }
+
+    .uniform-grid > .grid-thumb:first-child:nth-last-child(odd),
+    .project-thumbs > .grid-thumb:first-child:nth-last-child(odd) { grid-column: span 2; }
   }
 
   @media (max-width: 600px) {
     .uniform-grid { grid-template-columns: 1fr; }
-    .project-thumbs { grid-template-columns: repeat(2, 1fr); }
+
+    .uniform-grid > .grid-thumb:first-child:nth-last-child(odd) { grid-column: auto; }
   }
 </style>
