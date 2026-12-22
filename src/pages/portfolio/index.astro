@@ -295,6 +295,15 @@ import { categories, rotationPool } from '../../data/portfolio';
     cursor: pointer;
   }
 
+  /* Last card stretches to fill its row, whatever the number of categories */
+  @media (min-width: 901px) {
+    .category-card:last-child:nth-child(3n + 1) { grid-column: span 3; }
+    .category-card:last-child:nth-child(3n + 2) { grid-column: span 2; }
+  }
+  @media (min-width: 601px) and (max-width: 900px) {
+    .category-card:last-child:nth-child(odd) { grid-column: span 2; }
+  }
+
   .category-card:hover {
     background: rgba(112, 64, 184, 0.07);
   }

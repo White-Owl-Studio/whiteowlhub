@@ -1,6 +1,7 @@
 ---
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { isGated } from '../data/gate';
 import '../styles/global.css';
 
 interface Props {
@@ -15,6 +16,7 @@ const {
   ogImage = '/ui/og-default.jpg',
 } = Astro.props;
 
+const gated     = isGated(Astro.url.pathname);
 const siteUrl   = 'https://whiteowlhub.com';
 const pageTitle = title === 'White Owl Studio' ? title : `${title} — White Owl Studio`;
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
@@ -81,9 +83,9 @@ const orgSchema = JSON.stringify({
     <!-- Organization structured data -->
     <script type="application/ld+json" set:html={orgSchema} />
 
-    {/* Coming-soon gate: redirect all pages in production. Remove both lines to launch. */}
-    {!import.meta.env.DEV && <style is:inline>html{'{'}visibility:hidden{'}'}</style>}
-    {!import.meta.env.DEV && <script is:inline>window.location.replace('/coming-soon');</script>}
+    {/* Coming-soon gate: which pages are open is set in src/data/gate.ts. */}
+    {gated && <style is:inline>html{'{'}visibility:hidden{'}'}</style>}
+    {gated && <script is:inline>window.location.replace('/coming-soon');</script>}
   </head>
   <body>
     <a href="#main-content" class="skip-to-main">Skip to content</a>
