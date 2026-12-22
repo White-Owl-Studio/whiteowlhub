@@ -45,6 +45,7 @@ narrative text (Laila's Descent, the truck game) is **out of scope**.
 
 **Revised:** "Tales of courage in broken worlds / Narrative Driven Art" — APPLIED to footer.
 ✅ Decided (Option A, 2026-07-23): "Narrative Driven Art" replaces "Stories made to last." **site-wide** — also applied to Base.astro default meta, index.astro home meta, about.astro manifesto (pre-resolves A-05 tagline line), films.astro biography quote (pre-resolves F-07 quote), and the CLAUDE.md locked tagline. It is now the studio tagline.
+🔁 Superseded 2026-12-22: the tagline is now "Watch the magic happen" (footer, home and default meta, link preview image), with "Art with a soul" in heavier contexts (Films quote, About manifesto, footer on Films).
 
 ### G-03 · Footer contact block ✏️
 `components/Footer.astro`
