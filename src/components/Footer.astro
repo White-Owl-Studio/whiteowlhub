@@ -9,6 +9,10 @@ const socials = [
 ];
 
 const year = new Date().getFullYear();
+
+// The films deal with heavier subjects (conflict, loss), so that page gets the quieter subtitle.
+const isHeavier = /^\/films(\/|$)/.test(Astro.url.pathname);
+const tagline = isHeavier ? 'Art with a soul' : 'Watch the magic happen';
 ---
 
 <footer class="site-footer">
@@ -19,7 +23,7 @@ const year = new Date().getFullYear();
     <div class="footer-brand">
       <img src="/ui/logo.webp" alt="White Owl Studio" width="40" height="40" loading="lazy" />
       <span class="footer-studio">White Owl Studio</span>
-      <p class="footer-tagline">Tales of courage in broken worlds<br/>Narrative Driven Art</p>
+      <p class="footer-tagline">{tagline}</p>
     </div>
 
     <!-- Contact -->
