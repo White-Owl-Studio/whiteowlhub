@@ -12,9 +12,9 @@ Work top-to-bottom by phase; check items as they land.
 - ⚑ **Needs a decision / external input**
 
 ## The launch switch
-`src/layouts/Base.astro` — the two `!import.meta.env.DEV && …` lines hide every page and
-redirect to `/coming-soon` in production. **Removing those two lines is the launch.**
-Everything below is what must be true before flipping them.
+`src/layouts/Base.astro` — the two `gated && …` lines hide each gated page and
+redirect to `/coming-soon` in production. **Launch = set `GATE_ON` to `false` in `src/data/gate.ts`.** `/portfolio` and everything under it is already open (2026-12-22).
+Everything below is what must be true before flipping it.
 
 ---
 
@@ -60,7 +60,7 @@ Everything below is what must be true before flipping them.
 - 🔲 Per-page titles/descriptions (mostly lands with the copy pass); OG image (Phase 4); structured data (Organization schema already present); sitemap; Search Console + analytics.
 
 ## Phase 8 — Launch
-- 🔲 Flip the two gate lines, deploy, smoke-test production, monitor.
+- 🔲 Set `GATE_ON` to `false` in `src/data/gate.ts`, deploy, smoke-test production, monitor.
 
 ---
 

@@ -1,5 +1,6 @@
 ---
 import { categories } from '../data/portfolio';
+import { isGated } from '../data/gate';
 
 const links = [
   { label: 'Our Films',        href: '/films',       accent: 'var(--accent-films)' },
@@ -9,7 +10,7 @@ const links = [
   { label: 'Online Playthings',href: '/experiences', accent: 'var(--accent-experiences)' },
   // Hidden for soft launch — see POST_LAUNCH_ROADMAP.md (Stage 7). Uncomment to bring the Coven back.
   // { label: 'The Coven',        href: '/coven',       accent: 'var(--accent-coven)' },
-];
+].filter(({ href }) => !isGated(href)); // don't link visitors to sections still behind the gate
 
 const currentPath = Astro.url.pathname;
 ---
