@@ -29,7 +29,7 @@ import { categories, rotationPool } from '../../data/portfolio';
           aria-label={`View ${item.alt}`}
         >
           {item.type === 'video'
-            ? <video src={item.src} autoplay loop muted playsinline class="grid-media" data-zoom data-zoom-type="video" />
+            ? <video src={item.src} data-play-in-view preload="metadata" loop muted playsinline class="grid-media" data-zoom data-zoom-type="video" />
             : <img src={item.src} alt={item.alt} loading="lazy" class="grid-media" data-zoom />
           }
           <div class="grid-overlay">
@@ -65,6 +65,8 @@ import { categories, rotationPool } from '../../data/portfolio';
 </Base>
 
 <script>
+  import '../../scripts/play-in-view';
+
   // ── Span rhythm ───────────────────────────────────────
   const SPAN_CYCLE = ['normal', 'normal', 'wide', 'normal', 'tall', 'normal', 'normal', 'wide', 'normal', 'normal', 'normal', 'tall'];
   function spanAt(i: number): string {

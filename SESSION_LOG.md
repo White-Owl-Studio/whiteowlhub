@@ -904,3 +904,16 @@ Presented the **GLOBAL** section (G-01..G-05) with per-item recommendations. Not
 ### Resume point (next session)
 - **The copy audit** — still at **HOME / H-01** in `COPY_AUDIT.md` (unchanged from Session 17). Note CS-02 + G-03 are now DONE on coming-soon.
 - Known launch bug still open: missing `/ui/og-default.jpg` + `/ui/apple-touch-icon.png` (LAUNCH_QA Phase 4).
+
+---
+
+## Session 19 — 2026-12-22
+
+**Goal:** Portfolio refresh, following White Owl's review of a numbered per-category proposal.
+
+- New works across Animation, Illustration, Art Direction, Puppets & Sets, Clients and both personal portfolios. Michael's Portfolio now has items, so it shows.
+- Character Design images have no `rotation`, which keeps them out of the main /portfolio collage. `creature-ink` is mature and must stay on Michael's page only: never give it a `rotation`.
+- Removed the large mobile-game asset grids and seven of Oshrit's sketches and concepts.
+- Portfolio videos play only while on screen (`src/scripts/play-in-view.ts`).
+- Fixed the client-project lightbox, which opened nothing before.
+- Still open: Post-Production has no items and stays hidden.
