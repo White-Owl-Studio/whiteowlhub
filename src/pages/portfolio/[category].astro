@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import { categories } from '../../data/portfolio';
+import { measureRatio } from '../../lib/measure-ratio';
 import type { Category, PortfolioItem } from '../../data/portfolio';
 
 export const getStaticPaths: GetStaticPaths = () =>
@@ -21,6 +22,25 @@ const projects = category.projects ?? [];
 const lightboxItems = category.grid === 'project' ? projects.flatMap(p => p.items) : category.items;
 const projectOffsets = projects.map((_, p) => projects.slice(0, p).reduce((n, prev) => n + prev.items.length, 0));
 const thumbStyle = ({ focus, fit }: PortfolioItem) => ({ objectPosition: focus, objectFit: fit });
+
+// 'pairs' layout: two pieces per row, sized by their true proportions so both end at the same height.
+type PairCell = { item: PortfolioItem; index: number; ratio: number };
+const pairRows: PairCell[][] = [];
+if (category.layout === 'pairs') {
+  let open: PairCell[] | undefined;
+  for (const [index, item] of category.items.entries()) {
+    const cell = { item, index, ratio: await measureRatio(item) };
+    if (item.wide) {
+      pairRows.push([cell]);
+    } else if (open) {
+      open.push(cell);
+      open = undefined;
+    } else {
+      open = [cell];
+      pairRows.push(open);
+    }
+  }
+}
 const hasProjects = category.grid === 'project' && (category.projects?.length ?? 0) > 0;
 ---
 
@@ -62,8 +82,34 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
     </section>
   )}
 
+  <!-- ═══════════════════════════════ PAIRS COLLAGE ══ -->
+  {category.layout === 'pairs' && (
+    <section class="pairs-section">
+      {pairRows.map(row => (
+        <div class="pair-row">
+          {row.map(({ item, index, ratio }) => (
+            <div
+              class="pair-item"
+              style={`--ratio: ${ratio}`}
+              data-lightbox-index={index}
+              data-lightbox-trigger
+              role="button"
+              tabindex="0"
+              aria-label={item.alt}
+            >
+              {item.type === 'video'
+                ? <video src={item.src} data-play-in-view preload="metadata" loop muted playsinline class="pair-media" />
+                : <img src={item.src} alt={item.alt} loading={index < 4 ? 'eager' : 'lazy'} class="pair-media" />
+              }
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+  )}
+
   <!-- ═══════════════════════════════ UNIFORM GRID ══ -->
-  {category.grid === 'uniform' && category.layout !== 'scroll' && (
+  {category.grid === 'uniform' && !category.layout && (
     <section class="grid-section">
       {hasItems
         ? (
@@ -252,6 +298,36 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
   .scroll-media {
     width: 100%;
     height: auto;
+    display: block;
+  }
+
+  /* ══════════════════════════════════ PAIRS COLLAGE ══ */
+  .pairs-section {
+    width: min(88%, 1100px);
+    margin: 0 auto;
+    padding: clamp(24px, 3vw, 48px) 0 var(--section-py);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pair-row { display: flex; gap: 6px; }
+
+  .pair-item {
+    flex: var(--ratio) 1 0;
+    min-width: 0;
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+    cursor: zoom-in;
+    background: #0d0a14;
+  }
+
+  .pair-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* only hides sub-pixel rounding */
     display: block;
   }
 

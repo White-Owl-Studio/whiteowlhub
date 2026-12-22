@@ -8,6 +8,7 @@ export interface PortfolioItem {
   rotation?: 'best' | 'more'; // include in the collage on /portfolio: 'best' fills the first rows, 'more' is the back catalogue
   focus?: string; // CSS object-position for cropped thumbnails, e.g. 'top'; undefined = centre
   fit?: 'contain'; // show the whole piece in its thumbnail instead of cropping it
+  wide?: boolean; // takes a whole row in the 'pairs' layout
   ratio?: number; // width ÷ height, for collage videos that are not 16:9 (images are measured at build time)
 }
 
@@ -29,7 +30,7 @@ export interface Category {
   title: string;
   description: string;
   grid: GridType;
-  layout?: 'scroll' | 'grid'; // undefined = default; 'scroll' = single column, images connect seamlessly; 'grid' = projects show all their pieces instead of a rail
+  layout?: 'scroll' | 'pairs' | 'grid'; // undefined = default; 'scroll' = single column, images connect seamlessly; 'pairs' = two-column collage, nothing cropped; 'grid' = projects show all their pieces instead of a rail
   items: PortfolioItem[];
   projects?: ClientProject[];
 }
@@ -141,38 +142,39 @@ const illustrationItems: PortfolioItem[] = [
 ];
 
 // ── Michael — earlier and personal work ──
-// Shown as one scroll, ordered by tone: dark colour, warm colour, paint, dense ink, then white paper.
+// Shown as a two-column collage: pieces pair up in order, `wide` ones take a whole row.
+// Ordered by tone: colour first, then paint, dense ink and white paper.
 // creature-ink is mature content: keep it here only, never give it a rotation tag.
 const michaelItems: PortfolioItem[] = [
-  { src: '/portfolio/michael/night-boy.webp', alt: 'Boy in the night woods — digital painting by Michael B. Jacob', type: 'image', rotation: 'more' },
-  { src: '/portfolio/michael/roadside-attraction.webp', alt: 'The Horrors of Being a Roadside Attraction — mixed media illustration by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/monster-peaks.webp', alt: 'Monster Peaks — digital illustration by Michael B. Jacob', type: 'image', rotation: 'more' },
-  { src: '/portfolio/michael/blue-cave.webp', alt: 'Blue cave — digital sketch by Michael B. Jacob', type: 'image' },
   { src: '/portfolio/michael/beaked-creature.webp', alt: 'Beaked creature — digital illustration by Michael B. Jacob', type: 'image', focus: '50% 15%' },
-  { src: '/portfolio/michael/sweet-monster.webp', alt: 'Sweet monster — digital illustration by Michael B. Jacob', type: 'image', rotation: 'more' },
-  { src: '/portfolio/illustration/mamuta-giant.webp', alt: 'Mamuta — the giant, music video art by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/roadside-attraction.webp', alt: 'The Horrors of Being a Roadside Attraction — mixed media illustration by Michael B. Jacob', type: 'image' },
   { src: '/portfolio/michael/burning-sky.webp', alt: 'Burning sky — mixed media by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/alien-bird.webp', alt: 'Alien bird — digital painting by Michael B. Jacob', type: 'image', focus: '90% 50%' },
-  { src: '/portfolio/michael/cave-fire.webp', alt: 'Cave fire — digital sketch by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/robot-and-tree.webp', alt: 'Robot and tree — digital illustration by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/red-hair.webp', alt: 'Red hair — digital illustration by Michael B. Jacob', type: 'image', rotation: 'more' },
-  { src: '/portfolio/michael/green-jacket.webp', alt: 'Green jacket — painting by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/illustration/mamuta-giant.webp', alt: 'Mamuta — the giant, music video art by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/monster-peaks.webp', alt: 'Monster Peaks — digital illustration by Michael B. Jacob', type: 'image', rotation: 'more' },
+  { src: '/portfolio/michael/night-boy-portrait.webp', alt: 'Boy in the night woods — digital painting by Michael B. Jacob', type: 'image', rotation: 'more' },
+  { src: '/portfolio/michael/alien-bird.webp', alt: 'Alien bird — digital painting by Michael B. Jacob', type: 'image', focus: '90% 50%', wide: true },
   { src: '/portfolio/michael/still-life.webp', alt: 'Still life — painting by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/living-valley.webp', alt: 'The living valley — ink drawing by Michael B. Jacob', type: 'image', rotation: 'more' },
-  { src: '/portfolio/michael/life-drawing.webp', alt: 'Life drawing — charcoal by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/shoulder-rider.webp', alt: 'Shoulder rider — ink drawing by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/child-in-light.webp', alt: 'Child in the light — ink and wash by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/crooked-room.webp', alt: 'The crooked room — ink drawing by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/red-hair.webp', alt: 'Red hair — digital illustration by Michael B. Jacob', type: 'image', rotation: 'more' },
+  { src: '/portfolio/michael/sweet-monster.webp', alt: 'Sweet monster — digital illustration by Michael B. Jacob', type: 'image', rotation: 'more' },
+  { src: '/portfolio/michael/green-jacket.webp', alt: 'Green jacket — painting by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/cave-fire.webp', alt: 'Cave fire — digital sketch by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/blue-cave.webp', alt: 'Blue cave — digital sketch by Michael B. Jacob', type: 'image' },
   { src: '/portfolio/michael/ribbon-dragon.webp', alt: 'Ribbon dragon — ink and colour by Michael B. Jacob', type: 'image', rotation: 'more' },
-  { src: '/portfolio/michael/scream.webp', alt: 'Scream — ink drawing by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/young-reaper.webp', alt: 'Young reaper — ink drawing by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/gas-mask.webp', alt: 'Gas mask — ink drawing by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/thug.webp', alt: 'Thug — ink drawing by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/marionette-ink.webp', alt: 'Marionette — ink drawing by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/creature-ink.webp', alt: 'Creature — ink drawing by Michael B. Jacob', type: 'image' },
-  { src: '/portfolio/michael/why-didnt-you-catch-me.webp', alt: "Why didn't you catch me? — pencil drawing by Michael B. Jacob", type: 'image' },
+  { src: '/portfolio/michael/robot-and-tree.webp', alt: 'Robot and tree — digital illustration by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/living-valley.webp', alt: 'The living valley — ink drawing by Michael B. Jacob', type: 'image', rotation: 'more' },
+  { src: '/portfolio/michael/child-in-the-light.webp', alt: 'Child in the light — ink and wash by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/shoulder-rider.webp', alt: 'Shoulder rider — ink drawing by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/life-drawing.webp', alt: 'Life drawing — charcoal by Michael B. Jacob', type: 'image' },
   { src: '/portfolio/michael/inktober-face.webp', alt: 'Inktober — ink drawing by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/crooked-room.webp', alt: 'The crooked room — ink drawing by Michael B. Jacob', type: 'image' },
   { src: '/portfolio/michael/soldier.webp', alt: 'Soldier — ink by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/creature-ink.webp', alt: 'Creature — ink drawing by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/scream.webp', alt: 'Scream — ink drawing by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/why-didnt-you-catch-me.webp', alt: "Why didn't you catch me? — pencil drawing by Michael B. Jacob", type: 'image' },
+  { src: '/portfolio/michael/marionette-ink.webp', alt: 'Marionette — ink drawing by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/gas-mask.webp', alt: 'Gas mask — ink drawing by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/young-reaper.webp', alt: 'Young reaper — ink drawing by Michael B. Jacob', type: 'image' },
+  { src: '/portfolio/michael/thug.webp', alt: 'Thug — ink drawing by Michael B. Jacob', type: 'image' },
 ];
 
 // ── Puppets & Sets ────────────────────────────────────────
@@ -477,7 +479,7 @@ const allCategories: Category[] = [
     title: "Michael's Portfolio",
     description: 'Direction, animation, and personal work by Michael B. Jacob.',
     grid: 'uniform',
-    layout: 'scroll',
+    layout: 'pairs',
     items: michaelItems,
   },
   {
