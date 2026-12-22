@@ -386,13 +386,13 @@ const allCategories: Category[] = [
         ],
       },
       {
-        slug: 'look-around-me',
-        name: 'Look Around Me',
+        slug: 'look-around-you',
+        name: 'Look Around You',
         client: 'Baby Channel',
         studio: 'Pil Studio',
         work: 'Compositing and effects',
         items: [
-          { src: '/portfolio/post-production/pil-seasons.mp4', alt: 'Pil Studio — rain, snow and thaw, compositing and effects by Michael B. Jacob', type: 'video' },
+          { src: '/portfolio/post-production/pil-penguin-storm.mp4', alt: 'Pil Studio — a snowstorm gathers over the penguins, compositing and effects by Michael B. Jacob', type: 'video' },
           { src: '/portfolio/post-production/pil-desert-dawn.mp4', alt: 'Pil Studio — dawn over the desert, compositing and effects by Michael B. Jacob', type: 'video' },
           { src: '/portfolio/post-production/pil-autumn.mp4', alt: 'Pil Studio — summer turns to autumn, compositing and effects by Michael B. Jacob', type: 'video' },
           { src: '/portfolio/post-production/pil-starry-night.mp4', alt: 'Pil Studio — night falls and the stars come out, compositing and effects by Michael B. Jacob', type: 'video' },

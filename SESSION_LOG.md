@@ -929,5 +929,5 @@ Presented the **GLOBAL** section (G-01..G-05) with per-item recommendations. Not
 
 **Client credits (Projects for Clients)**
 - Every project can carry `client`, `studio`, `work` and `logo` (`src/data/portfolio.ts`). White one-colour logos live in `public/portfolio/clients/logos/` and sit faintly behind the title.
-- New project: Look Around Me (Pil Studio, Baby Channel). Bricks, Scene Illustration and Colour Scripts are Gliding Deer; Character Design and Props & Items are SuperPlay. The Environment Design client is not confirmed yet.
+- New project: Look Around You (Pil Studio, Baby Channel), opening with the penguin snowstorm. Bricks, Scene Illustration and Colour Scripts are Gliding Deer; Character Design and Props & Items are SuperPlay. The Environment Design client is not confirmed yet.
 - Scene Illustration uses `tile: 'large'`: a tall sideways rail with nothing cropped. Ten more Gliding Deer scenes added.
