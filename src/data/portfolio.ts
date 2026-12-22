@@ -85,7 +85,7 @@ const artDirectionItems: PortfolioItem[] = [
 ];
 
 // ── Categories ────────────────────────────────────────────
-export const categories: Category[] = [
+const allCategories: Category[] = [
   {
     slug: 'animation',
     title: 'Animation',
@@ -207,8 +207,7 @@ export const categories: Category[] = [
     description: 'Physical production — puppets, miniatures, and practical sets.',
     grid: 'uniform',
     items: [
-      { src: 'https://media.whiteowlhub.com/portfolio/puppets-sets/tabletop-wide.mp4',    alt: 'Tabletop stop motion — wide',    type: 'video', rotation: true },
-      { src: 'https://media.whiteowlhub.com/portfolio/puppets-sets/tabletop-vertical.mp4',alt: 'Tabletop stop motion — vertical',type: 'video', rotation: true },
+      { src: 'https://media.whiteowlhub.com/portfolio/puppets-sets/tabletop-wide.mp4', alt: 'Tabletop stop motion', type: 'video', rotation: true },
     ],
   },
   {
@@ -219,6 +218,12 @@ export const categories: Category[] = [
     items: [],
   },
 ];
+
+// Categories with no work yet are left out of the site (no page, no links).
+// They appear on their own once items are added above.
+export const categories = allCategories.filter(cat =>
+  cat.items.length > 0 || cat.projects?.some(project => project.items.length > 0)
+);
 
 // ── Editorial grid for the main /portfolio page ───────────
 // Real character design assets drive the grid; other slots are

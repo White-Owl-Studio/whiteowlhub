@@ -178,6 +178,18 @@ const currentPath = Astro.url.pathname;
     background: rgba(112, 64, 184, 0.15);
   }
 
+  /* ── Desktop: links centered on the page, logo on the left ── */
+  @media (min-width: 769px) {
+    .site-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      column-gap: 28px;
+    }
+
+    .nav-logo { justify-self: start; }
+    .nav-links { grid-column: 2; }
+  }
+
   /* ── Mobile toggle ── */
   .nav-toggle {
     display: none;

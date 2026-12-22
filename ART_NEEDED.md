@@ -129,9 +129,9 @@ When ready, add the Vimeo embed URL to `src/data/films.ts` in the `trailer` fiel
 `public/portfolio/oshrit/` — **20 assets in place ✅** (3 concepts + 17 sketches)
 
 ### Puppets & Sets
-Hosted on R2 — **2 videos live ✅**
+Hosted on R2 — **2 videos uploaded, 1 shown on the site ✅**
 - `https://media.whiteowlhub.com/portfolio/puppets-sets/tabletop-wide.mp4`
-- `https://media.whiteowlhub.com/portfolio/puppets-sets/tabletop-vertical.mp4`
+- `https://media.whiteowlhub.com/portfolio/puppets-sets/tabletop-vertical.mp4` (same animation, not shown)
 
 ### Animation
 `public/portfolio/animation/` or R2
