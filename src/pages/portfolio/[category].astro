@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
+import CategoryStrip from '../../components/CategoryStrip.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import { categories } from '../../data/portfolio';
 import { measureRatio } from '../../lib/measure-ratio';
@@ -58,6 +59,8 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
       <p class="cat-desc">{category.description}</p>
     </div>
   </section>
+
+  <CategoryStrip current={category.slug} />
 
   <!-- ══════════════════════════════ SCROLL COLUMN ══ -->
   {category.grid === 'uniform' && category.layout === 'scroll' && (
@@ -230,7 +233,6 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
     padding: clamp(100px, 14vw, 160px) var(--section-px) clamp(32px, 4vw, 56px);
     position: relative;
     z-index: 2;
-    border-bottom: 1px solid rgba(245, 208, 96, 0.07);
   }
 
   .cat-hero-inner {

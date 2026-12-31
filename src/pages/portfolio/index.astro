@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CategoryStrip from '../../components/CategoryStrip.astro';
 import { categories, rotationPool } from '../../data/portfolio';
 import { measureRatio } from '../../lib/measure-ratio';
 
@@ -17,6 +18,8 @@ const collage = await Promise.all(rotationPool.map(async item => ({ ...item, rat
       <p class="port-sub">Animation · Illustration · Character Design · Direction</p>
     </div>
   </section>
+
+  <CategoryStrip />
 
   <!-- ══════════════════════════════════ EDITORIAL GRID ══ -->
   <section class="editorial-section">
