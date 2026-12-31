@@ -1,0 +1,115 @@
+---
+// Category bar for the Our Work pages: always in reach, on the main collage and inside every category.
+import { categories } from '../data/portfolio';
+
+// inset: the bar sits inside the collage on /portfolio, lined up with the pieces.
+interface Props { current?: string; inset?: boolean; }
+const { current, inset } = Astro.props;
+
+const links = [
+  { label: 'All Work', href: '/portfolio', active: !current },
+  ...categories.map(cat => ({ label: cat.title, href: `/portfolio/${cat.slug}`, active: cat.slug === current })),
+];
+---
+
+<nav class:list={['cat-strip', { 'cat-strip--inset': inset }]} aria-label="Portfolio categories">
+  <ul class="cat-strip-list" role="list">
+    {links.map(({ label, href, active }) => (
+      <li>
+        <a href={href} class:list={['cat-chip', { active }]} aria-current={active ? 'page' : undefined}>{label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .cat-strip {
+    position: relative;
+    z-index: 50;
+    background: rgba(5, 4, 9, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(245, 208, 96, 0.1);
+    border-bottom: 1px solid rgba(245, 208, 96, 0.1);
+    margin-bottom: clamp(20px, 3vw, 40px);
+  }
+
+  .cat-strip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 12px var(--section-px);
+  }
+
+  .cat-strip--inset { margin-bottom: 0; }
+  .cat-strip--inset .cat-strip-list { padding-left: 0; padding-right: 0; justify-content: center; }
+
+  .cat-chip {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--gold);
+    text-decoration: none;
+    padding: 9px 16px;
+    border: 1px solid rgba(245, 208, 96, 0.28);
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .cat-chip:hover {
+    border-color: var(--gold);
+    background: rgba(112, 64, 184, 0.22);
+  }
+
+  .cat-chip.active {
+    color: #050409;
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* Phone: one row that slides sideways, so the art stays close to the top. */
+  @media (max-width: 768px) {
+    /* Stays under the site menu while scrolling: the phone has no hover menu to fall back on. */
+    .cat-strip { position: sticky; top: 64px; }
+
+    /* Inside the collage the bar is placed by script, so it is pinned by script too. */
+    .cat-strip--inset { position: relative; top: 0; margin: 0 calc(-1 * var(--section-px)); }
+    .cat-strip--inset .cat-strip-list { padding: 10px 20px; justify-content: flex-start; }
+    .cat-strip--inset.pinned { position: fixed; top: 64px; left: 0; right: 0; margin: 0; }
+
+    .cat-strip-list {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 10px 20px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 40px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 40px), transparent 100%);
+    }
+    .cat-strip-list::-webkit-scrollbar { display: none; }
+    .cat-chip { padding: 10px 14px; font-size: 0.7rem; }
+  }
+</style>
+
+<script>
+  // Bring the current category into view inside the sliding row.
+  const list = document.querySelector<HTMLElement>('.cat-strip-list');
+  const active = list?.querySelector<HTMLElement>('.cat-chip.active');
+  // On phones the bar inside the collage stays under the site menu once you scroll past it.
+  const inset = document.querySelector<HTMLElement>('.cat-strip--inset');
+  const holder = inset?.parentElement;
+  if (inset && holder) {
+    const phone = matchMedia('(max-width: 768px)');
+    const pin = () => {
+      holder.style.height = `${inset.offsetHeight}px`; // keeps its place in the collage while pinned
+      inset.classList.toggle('pinned', phone.matches && holder.getBoundingClientRect().top < 64);
+    };
+    addEventListener('scroll', pin, { passive: true });
+    addEventListener('resize', pin);
+    pin();
+  }
+
+  if (list && active) list.scrollLeft = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
+</script>

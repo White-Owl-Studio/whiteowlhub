@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CategoryStrip from '../../components/CategoryStrip.astro';
 import { categories, rotationPool } from '../../data/portfolio';
 import { measureRatio } from '../../lib/measure-ratio';
 
@@ -13,7 +14,7 @@ const collage = await Promise.all(rotationPool.map(async item => ({ ...item, rat
   <section class="port-hero">
     <div class="port-hero-inner">
       <p class="eyebrow">II · Our Work</p>
-      <h1 class="port-title">Our Work</h1>
+      <h1 class="port-title">Portfolio</h1>
       <p class="port-sub">Animation · Illustration · Character Design · Direction</p>
     </div>
   </section>
@@ -21,6 +22,8 @@ const collage = await Promise.all(rotationPool.map(async item => ({ ...item, rat
   <!-- ══════════════════════════════════ EDITORIAL GRID ══ -->
   <section class="editorial-section">
     <div class="editorial-grid" id="editorial-grid">
+      <!-- Placed by the layout script after the first screenful of pieces. -->
+      <div class="grid-break" id="grid-break"><CategoryStrip inset /></div>
       {collage.map(item => (
         <div
           class="grid-item"
@@ -163,7 +166,8 @@ const collage = await Promise.all(rotationPool.map(async item => ({ ...item, rat
 
   const grid = document.getElementById('editorial-grid');
   if (grid) {
-    const order = arrange([...grid.children] as HTMLElement[]);
+    const order = arrange([...grid.querySelectorAll<HTMLElement>('.grid-item')]);
+    const strip = document.getElementById('grid-break');
     order.slice(0, 8).forEach((el, i) => {
       const img = el.querySelector('img');
       img?.setAttribute('loading', 'eager');
@@ -176,7 +180,16 @@ const collage = await Promise.all(rotationPool.map(async item => ({ ...item, rat
     const layout = () => {
       const width = grid.clientWidth;
       let top = 0;
+      let stripPlaced = !strip;
+      // The category bar comes after the first batch of pieces: about one scroll down.
+      const firstBatch = Math.max(360, window.innerHeight * 0.8);
       for (const row of buildRows(order, width)) {
+        if (!stripPlaced && top >= firstBatch) {
+          const gap = width < 600 ? 18 : 32;
+          strip!.style.top = `${top - GAP + gap}px`;
+          top += strip!.offsetHeight + gap * 2 - GAP;
+          stripPlaced = true;
+        }
         const height = rowHeight(row, width);
         let left = 0;
         for (const { els, flex, fixed } of row) {
@@ -259,6 +272,13 @@ const collage = await Promise.all(rotationPool.map(async item => ({ ...item, rat
 
   .editorial-grid.ready {
     opacity: 1;
+  }
+
+  .grid-break {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 3;
   }
 
   .grid-item {
