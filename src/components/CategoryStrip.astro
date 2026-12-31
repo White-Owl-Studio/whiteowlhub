@@ -2,8 +2,9 @@
 // Category bar for the Our Work pages: always in reach, on the main collage and inside every category.
 import { categories } from '../data/portfolio';
 
-interface Props { current?: string; }
-const { current } = Astro.props;
+// inset: the bar sits inside the collage on /portfolio, lined up with the pieces.
+interface Props { current?: string; inset?: boolean; }
+const { current, inset } = Astro.props;
 
 const links = [
   { label: 'All Work', href: '/portfolio', active: !current },
@@ -11,7 +12,7 @@ const links = [
 ];
 ---
 
-<nav class="cat-strip" aria-label="Portfolio categories">
+<nav class:list={['cat-strip', { 'cat-strip--inset': inset }]} aria-label="Portfolio categories">
   <ul class="cat-strip-list" role="list">
     {links.map(({ label, href, active }) => (
       <li>
@@ -40,6 +41,9 @@ const links = [
     list-style: none;
     padding: 12px var(--section-px);
   }
+
+  .cat-strip--inset { margin-bottom: 0; }
+  .cat-strip--inset .cat-strip-list { padding-left: 0; padding-right: 0; justify-content: center; }
 
   .cat-chip {
     display: block;
@@ -71,6 +75,11 @@ const links = [
     /* Stays under the site menu while scrolling: the phone has no hover menu to fall back on. */
     .cat-strip { position: sticky; top: 64px; }
 
+    /* Inside the collage the bar is placed by script, so it is pinned by script too. */
+    .cat-strip--inset { position: relative; top: 0; margin: 0 calc(-1 * var(--section-px)); }
+    .cat-strip--inset .cat-strip-list { padding: 10px 20px; justify-content: flex-start; }
+    .cat-strip--inset.pinned { position: fixed; top: 64px; left: 0; right: 0; margin: 0; }
+
     .cat-strip-list {
       flex-wrap: nowrap;
       overflow-x: auto;
@@ -88,5 +97,19 @@ const links = [
   // Bring the current category into view inside the sliding row.
   const list = document.querySelector<HTMLElement>('.cat-strip-list');
   const active = list?.querySelector<HTMLElement>('.cat-chip.active');
+  // On phones the bar inside the collage stays under the site menu once you scroll past it.
+  const inset = document.querySelector<HTMLElement>('.cat-strip--inset');
+  const holder = inset?.parentElement;
+  if (inset && holder) {
+    const phone = matchMedia('(max-width: 768px)');
+    const pin = () => {
+      holder.style.height = `${inset.offsetHeight}px`; // keeps its place in the collage while pinned
+      inset.classList.toggle('pinned', phone.matches && holder.getBoundingClientRect().top < 64);
+    };
+    addEventListener('scroll', pin, { passive: true });
+    addEventListener('resize', pin);
+    pin();
+  }
+
   if (list && active) list.scrollLeft = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
 </script>
