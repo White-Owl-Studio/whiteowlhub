@@ -939,5 +939,5 @@ Presented the **GLOBAL** section (G-01..G-05) with per-item recommendations. Not
 
 ## Session 20 — 2026-12-31
 
-- Animation: added `morph.mp4` (hand-drawn ink, 6 seconds). No artist named in its alt text: who drew it is not confirmed.
+- Animation: added `morph.mp4` (hand-drawn ink, 6 seconds). By Michael B. Jacob.
 - Animation: added `mitgalgelim.mp4` by Oshrit Gedalya (12 seconds, silent like the other clips), fourth on the page. Neither clip is in the main collage.
