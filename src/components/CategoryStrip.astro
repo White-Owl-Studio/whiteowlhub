@@ -3,8 +3,9 @@
 import { categories } from '../data/portfolio';
 
 // inset: the bar sits inside the collage on /portfolio, lined up with the pieces.
-interface Props { current?: string; inset?: boolean; }
-const { current, inset } = Astro.props;
+// end: the bar closes a category page; on phones every category shows at once instead of sliding.
+interface Props { current?: string; inset?: boolean; end?: boolean; }
+const { current, inset, end } = Astro.props;
 
 const links = [
   { label: 'All Work', href: '/portfolio', active: !current },
@@ -12,7 +13,7 @@ const links = [
 ];
 ---
 
-<nav class:list={['cat-strip', { 'cat-strip--inset': inset }]} aria-label="Portfolio categories">
+<nav class:list={['cat-strip', { 'cat-strip--inset': inset, 'cat-strip--end': end }]} aria-label="Portfolio categories">
   <ul class="cat-strip-list" role="list">
     {links.map(({ label, href, active }) => (
       <li>
@@ -90,6 +91,15 @@ const links = [
     }
     .cat-strip-list::-webkit-scrollbar { display: none; }
     .cat-chip { padding: 10px 14px; font-size: 0.7rem; }
+
+    .cat-strip--end { position: relative; top: 0; }
+    .cat-strip--end .cat-strip-list {
+      flex-wrap: wrap;
+      overflow: visible;
+      padding: 16px 20px;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
   }
 </style>
 

@@ -60,8 +60,6 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
     </div>
   </section>
 
-  <CategoryStrip current={category.slug} />
-
   <!-- ══════════════════════════════ SCROLL COLUMN ══ -->
   {category.grid === 'uniform' && category.layout === 'scroll' && (
     <section class="scroll-section">
@@ -218,6 +216,9 @@ const hasProjects = category.grid === 'project' && (category.projects?.length ??
       }
     </section>
   )}
+
+  <!-- The other categories come only at the end of the page, after the work. -->
+  <CategoryStrip current={category.slug} end />
 
   <Lightbox items={lightboxItems} />
 
