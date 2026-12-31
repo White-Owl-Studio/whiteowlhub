@@ -80,6 +80,7 @@ const animationItems: PortfolioItem[] = [
   { src: '/portfolio/clients/gliding-deer-fairy-crash.mp4', alt: 'Gliding Deer — Lilly hits the ground, game animation', type: 'video' },
   { src: '/portfolio/animation/hazel-eyes.mp4', alt: 'Your Hazel Eyes — 2D animation by Oshrit Gedalya', type: 'video', rotation: 'more' },
   { src: '/portfolio/animation/seducer-dancer.mp4', alt: 'Seducer Dancer — ink animation by Michael B. Jacob', type: 'video', rotation: 'more' },
+  { src: '/portfolio/animation/morph.mp4', alt: 'Morph — hand-drawn ink animation', type: 'video' },
   { src: '/portfolio/animation/dawn-road.mp4', alt: 'Dawn — charcoal animation on the road', type: 'video' },
   { src: '/portfolio/animation/truck-noam-drives.mp4', alt: 'The One That Drives the Truck — Noam drives, stop motion', type: 'video' },
   { src: '/portfolio/animation/lets-solve-it-pieces.mp4', alt: "Let's Solve It Once and For All — marker animation, the pieces move", type: 'video' },

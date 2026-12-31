@@ -934,3 +934,9 @@ Presented the **GLOBAL** section (G-01..G-05) with per-item recommendations. Not
 - `pil-desert-sunrise.mp4` replaces the dawn clip and ends before the source render drops the fairy for a few frames (12.6s and 17.6s in the original).
 - Scene Illustration uses `tile: 'large'`: a tall sideways rail with nothing cropped. Ten more Gliding Deer scenes added.
 - Michael's page is now a two-column collage (`layout: 'pairs'`): pieces pair up in order at their true proportions, so every row splits differently; `wide: true` gives a piece its own row. The night-woods boy moved down and lost its scribbled lower part.
+
+---
+
+## Session 20 — 2026-12-31
+
+- Animation: added `morph.mp4` (hand-drawn ink, 6 seconds). No artist named in its alt text: who drew it is not confirmed.
